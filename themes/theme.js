@@ -1,5 +1,4 @@
 import BLOG, { LAYOUT_MAPPINGS } from '@/blog.config'
-import getConfig from 'next/config'
 import { useRouter } from 'next/router'
 import { getQueryParam, getQueryVariable, isBrowser } from '../lib/utils'
 import { getLayoutLoading } from './themeLoading'
@@ -17,11 +16,7 @@ import {
 
 export { getLayoutLoading, REGISTERED_THEMES }
 
-const runtimeThemes = getConfig()?.publicRuntimeConfig?.THEMES
-export const THEMES =
-  Array.isArray(runtimeThemes) && runtimeThemes.length > 0
-    ? runtimeThemes
-    : REGISTERED_THEMES
+export const THEMES = REGISTERED_THEMES
 
 let domFixTimer = null
 
