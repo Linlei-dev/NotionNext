@@ -12,9 +12,24 @@ jest.mock('notion-utils', () => ({
 import { parseConfigFromPage } from '@/lib/db/notion/getNotionConfig'
 
 describe('parseConfigFromPage', () => {
-  it.each(['collection_view', 'collection_view_page'])(
-    'reads config from a %s database block',
-    type => {
+  it.each([
+    ['collection_view', 'AUTHOR', 'Example Author', { AUTHOR: 'Example Author' }],
+    ['collection_view_page', 'AUTHOR', 'Example Author', { AUTHOR: 'Example Author' }],
+    ['collection_view', 'COZE_TOKEN', 'private-marker', {}],
+    [
+      'collection_view_page',
+      'INLINE_CONFIG',
+      JSON.stringify({
+        COZE_TOKEN: 'private-marker',
+        COZE_BOT_ID: 'bot',
+        COZE_TITLE: 'Help',
+        widgets: [{ COZE_TOKEN: 'private-marker', enabled: true }]
+      }),
+      { COZE_BOT_ID: 'bot', COZE_TITLE: 'Help', widgets: [{ enabled: true }] }
+    ]
+  ])(
+    'reads only public settings from a %s database block (%s)',
+    (type, name, value, expected) => {
       const recordMap = {
         block: {
           table: {
@@ -29,8 +44,8 @@ describe('parseConfigFromPage', () => {
             value: {
               id: 'row',
               properties: {
-                key: [['AUTHOR']],
-                value: [['Example Author']],
+                key: [[name]],
+                value: [[value]],
                 enable: [['Yes']]
               }
             }
@@ -57,9 +72,7 @@ describe('parseConfigFromPage', () => {
         collection_view: {}
       }
 
-      expect(parseConfigFromPage(recordMap, ['table'])).toEqual({
-        AUTHOR: 'Example Author'
-      })
+      expect(parseConfigFromPage(recordMap, ['table'])).toEqual(expected)
     }
   )
 })

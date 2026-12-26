@@ -129,6 +129,33 @@ it.each([id, id.replace(/-/g, ''), `other/${id.replace(/-/g, '')}`])(
   }
 )
 
+it('filters old Notion config caches even on the locked article path', async () => {
+  const cached = await getOrSetDataWithCache()
+  cached.NOTION_CONFIG = {
+    COZE_TOKEN: marker,
+    INLINE_CONFIG: JSON.stringify({ COZE_TOKEN: marker }),
+    COZE_TITLE: 'Help'
+  }
+  for (const props of [await fetchGlobalAllData({}), await resolvePostProps(options)]) {
+    expect(props.NOTION_CONFIG).toEqual({ COZE_TITLE: 'Help' })
+    expect(JSON.stringify(props)).not.toContain(marker)
+  }
+  expect(cached.NOTION_CONFIG.COZE_TOKEN).toBe(marker)
+})
+
+it.each(['Published', 'Invisible'])('never renders a %s configuration table as an article', async status => {
+  const cached = await getOrSetDataWithCache()
+  cached.allPages = [{ id, slug: 'settings', type: 'Config', status }]
+  const blocks = body()
+  fetchPageFromNotion.mockResolvedValueOnce({ id, blockMap: blocks })
+  fetchPageFromNotion.mockResolvedValueOnce({ id: textId, blockMap: blocks })
+  for (const prefix of ['settings', id, textId]) {
+    const props = await resolvePostProps({ prefix })
+    expect(props.post).toBeNull()
+    expect(JSON.stringify(props)).not.toContain(marker)
+  }
+})
+
 it('redacts hashes from public global page data while retaining server-side verification data', async () => {
   expect(JSON.stringify(await fetchGlobalAllData({}))).not.toContain(digest)
   expect(
