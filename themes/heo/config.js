@@ -2,16 +2,28 @@ const CONFIG = {
   HEO_HOME_POST_TWO_COLS: true, // 首页博客两列显示，若为false则只显示一列
   HEO_LOADING_COVER: true, // 页面加载的遮罩动画
 
-  HEO_HOME_POST_TWO_COLS: true, // 首页博客两列显示，若为false则只显示一列
-  HEO_LOADING_COVER: true, // 页面加载的遮罩动画
-
   HEO_HOME_BANNER_ENABLE: true,
 
   HEO_INFO_CARD_AVATAR_BLUR: true, // 文章详情页个人资料卡头像样式。true：显示为模糊装饰头像；false：与首页头像保持一致
 
+  HEO_COLOR_PRIMARY: '#4f65f0',
+  HEO_COLOR_PRIMARY_HOVER: '#4f46e5',
+  HEO_COLOR_PRIMARY_TEXT: '#ffffff',
+  HEO_COLOR_ACCENT: '#dca846',
+  HEO_COLOR_BG: '#f7f9fe',
+  HEO_COLOR_BG_DARK: '#18171d',
+  HEO_COLOR_CARD: '#ffffff',
+  HEO_COLOR_CARD_DARK: '#1e1e1e',
+  HEO_COLOR_CARD_MUTED: '#f1f3f8',
+  HEO_COLOR_BORDER: '#4f46e5',
+  HEO_COLOR_BORDER_DARK: '#dca846',
+  HEO_COLOR_TEXT: '#111827',
+  HEO_COLOR_TEXT_SECONDARY: '#4b5563',
+
   HEO_SITE_CREATE_TIME: '2023-11-28', // 建站日期，用于计算网站运行的第几天
 
   // 首页顶部通知条滚动内容，如不需要可以留空 []
+  HEO_NOTICE_BAR_INTERVAL: 3000, // 多条通知的切换间隔，单位毫秒；非正数或无效值回退为 3000
   HEO_NOTICE_BAR: [
     { title: '欢迎来到我的博客', url: 'https://leolin66.top' },
     { title: '记录，分享，提升', url: '' }
@@ -50,6 +62,9 @@ const CONFIG = {
     '🤖️ 数码科技爱好者'
   ],
   HEO_INFO_CARD_URL: 'https://github.com/Linlei-dev?tab=repositories', // 个人资料底部按钮链接
+  HEO_INFO_CARD_ICON_ORCID: 'fab fa-orcid',
+  HEO_INFO_CARD_ICON_CSDN: 'fab fa-csdn',
+  HEO_INFO_CARD_ICON_JUEJIN: 'fab fa-juejin',
 
   // 用户技能图标
   HEO_GROUP_ICONS: [
