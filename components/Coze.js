@@ -26,11 +26,11 @@ export default function Coze() {
         },
         componentProps: {
           title: title
-        } ,
+        },
         auth: {
           type: 'token',
           token: token,
-          onRefreshToken: async () => 'token'
+          onRefreshToken: () => Promise.resolve('token')
         }
       })
       console.log('coze', cozeClient)
